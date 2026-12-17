@@ -1,6 +1,6 @@
 # OpenEconomics Design System
 
-Design system condiviso di OpenEconomics: token, font, componenti e una pagina-libreria (UI kit) consultabile. Usato su più progetti — onepage di analisi, dashboard, mini-siti di report — e ospita **due brand**: **OpenEconomics** (default) e **Civiqa** (brand di prodotto).
+Design system condiviso di OpenEconomics: token, font, componenti e una pagina-libreria (UI kit) consultabile. Usato su più progetti — onepage di analisi, dashboard, mini-siti di report. Brand: **OpenEconomics** (Civiqa ha un design system a sé, vedi sotto).
 
 > Questo file dà a Claude Code il contesto per lavorare on-brand con questo design system. Sito live: https://alessiogranella.github.io/openeconomics-design-system/
 
@@ -14,31 +14,29 @@ npm run build    # build di produzione in dist/
 
 ## REGOLA #0 — Che cosa devi fare?
 
-Prima di tutto, anche prima del brand, **chiedere quale caso d'uso serve** tra i sei del design
+Prima di tutto **chiedere quale caso d'uso serve** tra i sei del design
 system: **analisi one-page · web report (minireport) · presentazione a scroll · minisito verticale ·
 dashboard · repository**, oppure **allineare al brand** una pagina esistente (dal codice sorgente).
 Se la richiesta lo dice già, anche con parole sue, non si richiede. Ogni tipo ha obiettivo, hero e
 segni particolari propri: sono in **[CASI-D-USO.md](CASI-D-USO.md)** (e nella libreria, Inizio → Casi
 d'uso). Nessun codice prima che la mappa delle sezioni sia approvata.
 
-## REGOLA #1 — Quale brand?
+**Eccezione — documenti A4.** Se la richiesta parla di un **documento** (report, studio, white paper,
+PDF, «impaginare» un Word o un testo, «devo fare un documento OE»), non è un caso d'uso web: niente
+domanda sul caso d'uso né sul tipo di documento, si avvia subito la skill **oe-impaginazione-long-form**,
+che chiede lei brand e formato (A4 verticale · A4 orizzontale · Scegli tu).
 
-All'inizio di **ogni nuovo progetto/asset**, prima di scegliere gli stili, **chiedere sempre**:
-**«Brand OpenEconomics o brand Civiqa?»**
+## Brand: solo OpenEconomics
 
-È una domanda a sé, subito dopo il caso d'uso, e **non si salta mai**: nemmeno se la richiesta
-nomina OE o OpenEconomics («un lavoro per OE» dice per chi si lavora, non quale brand usare). Il
-brand non si deduce dal testo e la domanda non ha un'opzione di default.
-
-I due brand condividono TUTTO (font, spaziatura, griglia, componenti: card, checkbox, input, ecc.). **Cambia solo il colore accento.**
-
-- **OpenEconomics** → nessuna classe extra. Accenti: **Bluette** `#4400B3` + **Lime** `#B9FF69`.
-- **Civiqa** → applicare la classe **`.theme-civiqa`** sulla root (es. `<body class="theme-civiqa">`). Rimappa l'accento in **blu elettrico Civiqa** `#0000FF` su tutti i componenti, in automatico. Non serve modificare i componenti.
+Da **v0.10.0** questo design system è **solo OpenEconomics** (accenti Bluette `#4400B3` + Lime
+`#B9FF69`). **Civiqa ha un design system a sé**: `../civiqa-design-system/` — https://alessiogranella.github.io/civiqa-design-system/
+Se il progetto è Civiqa, si lavora lì; qui non esistono più `.theme-civiqa`, i token `--cv-*`, le
+classi `.cv-*` né `CiviqaWordmark`.
 
 ## Regole di brand non negoziabili
 
 - **Spigolo vivo ovunque** — `border-radius: 0`, nessuna eccezione.
-- **Due accenti per brand soli.** OE: Bluette + Lime. Civiqa: scala Blu (`--cv-blu-*`, primario `#0000FF`). Le palette data-viz (magenta, blu, giallo, verde, ciano) sono SOLO per i grafici (2–3 colori max), mai come palette di brand.
+- **Due accenti soli: Bluette + Lime.** Le palette data-viz (magenta, blu, giallo, verde, ciano) sono SOLO per i grafici (2–3 colori max), mai come palette di brand.
 - **Tipografia:** Hedvig Letters Serif per H1/voce; **Atkinson Hyperlegible Next** per il testo; **Atkinson Hyperlegible Mono** per dati/tag/valute (uppercase). Mai testo sotto i **12px**.
 - **Testo corrente a fascia piena.** Paragrafi, lead, note ed elenchi occupano tutta la larghezza del contenitore: **mai un `max-width` in `ch`**. Se il passaggio è lungo e la riga diventa difficile da seguire si usa **`.oe-text-2col`** (due colonne, una sola sotto 768px), non una colonna più stretta. Il testo dentro una colonna di griglia è già contenuto dalla colonna. **Mai sotto un grafico:** il testo che segue un grafico (commento, lettura dei dati) va sempre a una colonna, a fascia piena; le due colonne servono solo al testo lungo che non segue un grafico.
 - **Nota (`.oe-note`): importante → `--evidente` (fondo Lime), non particolarmente importante → `--neutra` (fondo grigio).** Prima di impaginare una nota si chiede sempre: «la nota la vuoi evidente o neutra?». React: `<Note tone="evidente" | "neutra">`.
@@ -46,8 +44,8 @@ I due brand condividono TUTTO (font, spaziatura, griglia, componenti: card, chec
 - **Mai il corsivo** in analisi, report e landing di studi: né nel testo, né in note, didascalie o disclaimer. L'enfasi si fa con il peso (600), con l'accento o con un chip.
 - **Fondo bianco vero** `#FFFFFF` — mai cream/sand/beige.
 - **Numeri in locale IT** (migliaia `.`, decimale `,`, sempre `useGrouping: "always"` — altrimenti i numeri a 4 cifre non hanno il separatore).
-- **Chip/tag:** mono uppercase, niente icone né frecce dentro il chip (eccezione: i chip Civiqa `.cv-chip` hanno un quadratino/pixel iniziale, parte dell'identità).
-- **Chip sopra un titolo h1/h2 = SEMPRE lime** (`<Tag tone="lime">` / `.oe-tag-chip--lime`). Il chip-kicker sopra un h1/h2 (hero, sezioni) è lime, mai default/bluette. Sotto `.theme-civiqa` diventa blu con testo bianco (automatico). Gli altri chip restano liberi.
+- **Chip/tag:** mono uppercase, niente icone né frecce dentro il chip.
+- **Chip sopra un titolo h1/h2 = SEMPRE lime** (`<Tag tone="lime">` / `.oe-tag-chip--lime`). Il chip-kicker sopra un h1/h2 (hero, sezioni) è lime, mai default/bluette. Gli altri chip restano liberi.
 - **Logo** piccolo, alto contrasto (nero o bianco pieno), mai in scala di grigi, mai l'elemento più prominente.
 - **Il logo OpenEconomics è SEMPRE un link al sito** https://www.openeconomics.eu (barra, header, footer, ovunque compaia): `<a class="oe-logo-link" href="https://www.openeconomics.eu" target="_blank" rel="noopener">` attorno all'svg. Il componente `Footer` lo fa da solo.
 - **Mai generare immagini AI senza conferma esplicita dell'utente**; no stock generici, render irrealistici, B/N artistico.
@@ -55,13 +53,13 @@ I due brand condividono TUTTO (font, spaziatura, griglia, componenti: card, chec
 
 ## Dove vivono le cose
 
-- **Token (fonte di verità):** `src/styles/colors_and_type.css` — custom properties `--oe-*` (OpenEconomics) e `--cv-*` (Civiqa). Il tema Civiqa è il blocco `.theme-civiqa` in questo file.
+- **Token (fonte di verità):** `src/styles/colors_and_type.css` — custom properties `--oe-*`.
 - **Token in JS** (grafici/dashboard): `src/tokens.ts` — specchio dei `--oe-*`. Tenerlo allineato al CSS.
 - **Stili componenti:** `src/components/components.css` — usa SEMPRE `var(--oe-space-*)` per padding/gap/margin (scala 4px), niente px hardcoded.
-- **Componenti React:** `src/components/` (Button, Tag, KpiCard, Accordion, FigureLabel, Footer, Wordmark, CiviqaWordmark) + barrel `index.ts`.
-- **Componenti via classe CSS** (in `components.css`, demo nelle sezioni "Componenti UI" della libreria): Card (`.oe-card`, `--feature`), Note (`.oe-note`, varianti `--lime` e `--grey`), Form & input (`.oe-field/.oe-label/.oe-input/.oe-select/.oe-textarea/.oe-check/.oe-switch/.oe-search`), Tabella (`.oe-table`, `--numeric`, `.oe-table__wrap`), Tabs (`.oe-tabs/.oe-tab`), Badge stato (`.oe-badge--success/--warning/--danger/--info/--neutral`), Paginazione (`.oe-pagination/.oe-page`), Filtri (`.oe-segment`), Header sito (`.oe-header`), Nav dashboard (`.oe-dashnav`), Topbar dashboard (`.oe-topbar`). Tabelle dashboard: CapEx (`.oe-table--capex`), KPI editabile (`.oe-table__cat` + `.oe-input--cell` + `.oe-table__actions`), Moltiplicatori (`.oe-metrics`), Recap (`.oe-recap`). Slogan (`.oe-slogan`), Client strip (`.oe-client-strip`). Tutti usano `--oe-accent`, quindi si tematizzano sotto `.theme-civiqa`. La libreria copre tutte le schede del kit Figma (foundation via Foundations, logo/slogan/clienti via Brand, elevation+radii via Elevation, componenti via Componenti). I grafici (mappe comprese) sono il componente **Grafici** (sotto).
+- **Componenti React:** `src/components/` (Button, Tag, KpiCard, Accordion, FigureLabel, Footer, Wordmark, Note) + barrel `index.ts`.
+- **Componenti via classe CSS** (in `components.css`, demo nelle sezioni "Componenti UI" della libreria): Card (`.oe-card`, `--feature`), Note (`.oe-note`, varianti `--lime` e `--grey`), Form & input (`.oe-field/.oe-label/.oe-input/.oe-select/.oe-textarea/.oe-check/.oe-switch/.oe-search`), Tabella (`.oe-table`, `--numeric`, `.oe-table__wrap`), Tabs (`.oe-tabs/.oe-tab`), Badge stato (`.oe-badge--success/--warning/--danger/--info/--neutral`), Paginazione (`.oe-pagination/.oe-page`), Filtri (`.oe-segment`), Header sito (`.oe-header`), Nav dashboard (`.oe-dashnav`), Topbar dashboard (`.oe-topbar`). Tabelle dashboard: CapEx (`.oe-table--capex`), KPI editabile (`.oe-table__cat` + `.oe-input--cell` + `.oe-table__actions`), Moltiplicatori (`.oe-metrics`), Recap (`.oe-recap`). Slogan (`.oe-slogan`), Client strip (`.oe-client-strip`). Tutti usano `--oe-accent`. La libreria copre tutte le schede del kit Figma (foundation via Foundations, logo/slogan/clienti via Brand, elevation+radii via Elevation, componenti via Componenti). I grafici (mappe comprese) sono il componente **Grafici** (sotto).
 - **Pagina-libreria:** `src/docs/` (sezioni in `src/docs/sections/`). È fatta SOLO di componenti reali con anteprima dal vivo + codice — niente anteprime Figma. Niente `Catalog`/iframe.
-- **Kit Figma:** `public/kit/` resta come riferimento di design ma NON è mostrato nella libreria (tranne le icone reali in `assets/icons/`). Asset Civiqa in `public/civiqa/`.
+- **Kit Figma:** `public/kit/` resta come riferimento di design ma NON è mostrato nella libreria (tranne le icone reali in `assets/icons/`).
 
 ## Grafici (v0.6.0)
 
@@ -72,7 +70,7 @@ di una pagina OpenEconomics si fa con questo motore**, non con Flourish o Chart.
 - Markup: `.oe-fig` > `.oe-fig__head` (`.oe-figure-label` + `.oe-fig__title`) + `<div data-oe-chart="chiave">`;
   dati in `window.OE_DATA` (file `data.js`, così la pagina va anche da `file://`).
 - Colori: una tinta per grafico (rampa ordinale 3 passi o scala sequenziale 7), magenta solo
-  per i costi, grigio solo per «Altro». Mai esadecimali nel grafico: i token seguono il tema.
+  per i costi, grigio solo per «Altro». Mai esadecimali nel grafico: si usano i token.
 - Se serve un tipo che non c'è, si aggiunge al motore (retrocompatibile) e alla scheda della
   libreria, non dentro la singola pagina.
 
@@ -91,7 +89,7 @@ Entrambe (da v0.7.0) mostrano la **sede** — «Headquarter · Via Vitorchiano, 
 
 ## UI Blocks
 
-Sezioni intere già composte (stile "Tailwind UI"), da copiare, nella sezione "UI Blocks" della libreria — costruite combinando i componenti, tematizzabili sotto `.theme-civiqa`. Helper: `.oe-hero`, `.oe-hero-analisi`, `.oe-stats/.oe-stat`, `.oe-cta` (+ `Button variant="inverse"`), `.oe-report-head`, `.oe-panel`, `.oe-shell`.
+Sezioni intere già composte (stile "Tailwind UI"), da copiare, nella sezione "UI Blocks" della libreria — costruite combinando i componenti. Helper: `.oe-hero`, `.oe-hero-analisi`, `.oe-stats/.oe-stat`, `.oe-cta` (+ `Button variant="inverse"`), `.oe-report-head`, `.oe-panel`, `.oe-shell`.
 - **Sito:** hero, logo cloud, feature grid, stats band, CTA band, FAQ.
 - **Navigazione Analisi** (`.oe-nav-analisi` + `.oe-nav-sezioni`, script `src/components/oe-nav-sezioni.js`): testata OBBLIGATORIA di ogni landing di studio o analisi, con **la stessa impostazione della barra della home Studies**: pannello sospeso, fisso in alto sopra la hero, largo quanto il contenitore. Riquadro bianco **uguale in tutte le pagine Studies**: a sinistra il logo OpenEconomics (link al sito) e le label **«Metodologia»** (→ landing della metodologia) e **«Studi pubblicati»** (→ elenco studi della home Studies, https://studies.openeconomics.sites.oeapp.eu/#report); a destra **cerca** e **«Accedi»** (`.oe-nav-analisi__icons`). Niente etichetta «Studies» accanto al logo; sotto i 900px le label si nascondono. Attaccato sotto, il **riquadro grigio** (`--oe-bg-elev`) con le label allineate al logo: **una voce per ogni sezione che ha il chip lime, con lo stesso testo del chip e nello stesso ordine**; ogni voce è un'ancora all'`id` della sezione. Hero, CTA e footer restano fuori. Dopo 24px di scorrimento il pannello prende filetto e ombra; la hero gli lascia spazio da sola; la voce della sezione in vista diventa Bluette con filetto (`.is-active`); le voci si vedono sempre tutte: su desktop, se non stanno in una riga, vanno a capo; **sotto i 768px il menu si chiude dietro il pulsante hamburger** (`.oe-nav-sezioni__toggle`, che mostra la sezione in vista) e si apre in una colonna. Il check DS lo verifica.
 - **Hero Analisi** (`.oe-hero-analisi`): hero delle landing di studi e analisi — chip «Caso studio» (cliente) o «Studio indipendente» (OpenEconomics), logo del cliente in alto a destra, titolo, sottotitolo facoltativo e un set CHIUSO di cinque indicatori: tipo di analisi, modello/metodologia, fonti, anno di riferimento, ultimo aggiornamento. Chiedere sempre quale dei due chip prima di impostare la pagina.
@@ -100,15 +98,11 @@ Sezioni intere già composte (stile "Tailwind UI"), da copiare, nella sezione "U
 - **Report:** header report, sintesi KPI, grafico+commento, tabella, disclaimer (Footer "analisi").
 - **Dashboard:** app shell (sidebar+topbar+contenuti), barra filtri+tabella.
 
-## Civiqa — pezzi specifici
-
-Oltre al tema `.theme-civiqa`, esistono componenti Civiqa-specifici dal Figma del brand (classi `.cv-*` in `components.css`, mostrati nella sezione "Civiqa" della libreria): `.cv-chip`, `.cv-btn` (varianti `--primary/--dark/--outline/--tint/--link/--ghost-light`), `.cv-nav`, `.cv-footer`, `.cv-icon` (icone outline, tratto `--cv-blu-100` su quadrato `--cv-blu-800`).
-
 ## Token semantici (REGOLA architetturale)
 
-I componenti usano **solo token semantici**, mai i colori brand diretti (`--oe-bluette-*`/`--oe-lime-*`). Così un brand = un set di token e il tema non ha override per-componente.
+I componenti usano **solo token semantici**, mai i colori brand diretti (`--oe-bluette-*`/`--oe-lime-*`). Così i colori si cambiano in un posto solo, senza override per-componente.
 - Accento: `--oe-accent`, `--oe-accent-strong` (hover/scuro), `--oe-accent-soft` (tinta), `--oe-accent-border`, `--oe-accent-on` (testo su accento).
-- "Pop": `--oe-pop` (riempimento), `--oe-pop-strong` (hover), `--oe-pop-on` (testo sul pop), `--oe-pop-rule` (filetti e segni grafici sul pop: Bluette su OE, bianco su Civiqa dove il pop è già blu).
+- "Pop": `--oe-pop` (riempimento), `--oe-pop-strong` (hover), `--oe-pop-on` (testo sul pop), `--oe-pop-rule` (filetti e segni grafici sul pop: Bluette).
 - Su fondo scuro: `--oe-on-dark-accent` (accento come TESTO su scuro), `--oe-on-dark-muted` (testo attenuato), `--oe-bg-dark` (fondo scuro).
 Quando aggiungi un componente, usa questi (più i grigi/neutri e lo spacing) — niente colori brand hardcoded.
 

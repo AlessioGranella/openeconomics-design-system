@@ -26,7 +26,7 @@ export default function Brand() {
       <h3>Slogan</h3>
       <Demo
         title="Lockup slogan"
-        description="Serif su fondo scuro (Bluette / blu sotto Civiqa), con fonte in mono."
+        description="Serif su fondo scuro (Bluette), con fonte in mono."
         code={`<div class="oe-slogan">
   <div class="oe-slogan__src">— Footer slogan</div>
   <p class="oe-slogan__text">Enabling adaptation. Empowering impact. With platforms, strategy, and trust.</p>

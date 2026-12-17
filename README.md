@@ -48,7 +48,7 @@ La libreria espone un'**API di consumo** stabile (campo `exports`); il pacchetto
 ```ts
 // token CSS (in index.css / entry del progetto)
 import 'oe-design-system/tokens.css'
-import 'oe-design-system/components.css'   // se usi le classi .oe-* / .cv-*
+import 'oe-design-system/components.css'   // se usi le classi .oe-*
 
 // token JS per i grafici
 import { chartSeries, color, formatNumber } from 'oe-design-system/tokens'
@@ -57,7 +57,7 @@ import { chartSeries, color, formatNumber } from 'oe-design-system/tokens'
 import { Button, KpiCard, Tag, Footer } from 'oe-design-system/components'
 ```
 
-> Brand **Civiqa**: aggiungi `class="theme-civiqa"` sulla root → l'accento diventa blu su tutti i componenti.
+> Brand **Civiqa**: da v0.10.0 ha un design system a sé → [civiqa-design-system](https://alessiogranella.github.io/civiqa-design-system/).
 > Le versioni sono elencate nel [CHANGELOG](./CHANGELOG.md). `react`/`react-dom` sono `peerDependencies` (li porta il progetto).
 
 **Sito versionato:** la libreria online pubblica l'ultima versione alla root e uno snapshot per ogni release in sottocartella (`/v0.3.0/`, `/v0.2.0/`…); il **selettore di versione** in alto nella sidebar permette di navigarle.

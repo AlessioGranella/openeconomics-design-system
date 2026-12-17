@@ -15,7 +15,7 @@ export default function Notes() {
 
       <Demo
         title="Evidente — la nota importante"
-        description="Fondo Lime pieno e filetto Bluette (bianco sotto Civiqa). È il messaggio che deve fermare l'occhio: una conclusione, un confronto decisivo. Al massimo una o due per pagina, altrimenti smette di essere evidente."
+        description="Fondo Lime pieno e filetto Bluette. È il messaggio che deve fermare l'occhio: una conclusione, un confronto decisivo. Al massimo una o due per pagina, altrimenti smette di essere evidente."
         code={`<p class="oe-note oe-note--evidente">
   <strong>Il differenziale tra i due scenari.</strong> La spesa nel comparto audiovisivo
   ha una capacità di attivazione economica superiore rispetto a un impiego “medio”

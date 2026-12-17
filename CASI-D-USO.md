@@ -1,7 +1,7 @@
 # Casi d'uso del design system
 
-Ogni asset web OpenEconomics o Civiqa appartiene a **uno** di questi sei tipi. Il tipo si decide
-**prima di tutto**, prima del brand e prima di qualsiasi scelta di layout: ognuno ha un obiettivo
+Ogni asset web OpenEconomics appartiene a **uno** di questi sei tipi. Il tipo si decide
+**prima di tutto**, prima di qualsiasi scelta di layout: ognuno ha un obiettivo
 diverso e alcuni segni particolari che lo rendono riconoscibile.
 
 > **REGOLA #0 — Che cosa devi fare?** Chiunque lavori con questo design system (o con la skill
@@ -130,19 +130,14 @@ Libreria di asset: la trovabilità viene prima di tutto.
 - **Icone del brand, mai emoji.**
 - **Nessun testo in corsivo**, nemmeno nelle note.
 - **Grafici solo dal motore del design system** (OE Charts), con una sola tinta per grafico.
-- **Variante Civiqa**: stessa struttura, accento blu e logo Civiqa (`.theme-civiqa`).
 
 ## Cosa chiedere, in ordine
 
 1. **Che cosa devi fare?** Uno dei sei tipi, oppure allineare al brand una pagina esistente.
-2. **Brand**: OpenEconomics o Civiqa, chiesto **dopo** il caso d'uso e prima di ogni scelta di
-   colore. La domanda sul caso d'uso è neutra («Che cosa devi fare?»), mai «per OpenEconomics».
-   **Si chiede sempre**, come domanda a sé: anche se la richiesta nomina OE o OpenEconomics («un
-   lavoro per OE» dice per chi si lavora, non quale brand usare). Il brand non si deduce mai.
-3. **Solo per le analisi**: caso studio per un cliente o studio indipendente?
-4. **Materiali**: testi da un file di testo (Word, markdown, Excel, testo incollato) usati verbatim;
+2. **Solo per le analisi**: caso studio per un cliente o studio indipendente?
+3. **Materiali**: testi da un file di testo (Word, markdown, Excel, testo incollato) usati verbatim;
    numeri solo dall'Excel, con foglio e cella; PDF e immagini solo come riferimento grafico. Le
    incongruenze tra testo e dati si segnalano, non si colmano.
-5. **Mappa delle sezioni** (e dei grafici, con tipo e foglio di origine) da approvare **prima** di
+4. **Mappa delle sezioni** (e dei grafici, con tipo e foglio di origine) da approvare **prima** di
    scrivere codice.
-6. Per ogni nota: **evidente o neutra?**
+5. Per ogni nota: **evidente o neutra?**

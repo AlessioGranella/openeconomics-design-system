@@ -13,7 +13,7 @@ export default function DashboardTables() {
       <h3>Topbar dashboard</h3>
       <Demo
         title="Barra superiore"
-        description="Bianca con bordo inferiore lime (blu sotto Civiqa): eyebrow + titolo a sinistra, filtri a destra."
+        description="Bianca con bordo inferiore lime: eyebrow + titolo a sinistra, filtri a destra."
         code={`<header class="oe-topbar">
   <div>
     <div class="oe-topbar__eyebrow">Panoramica</div>

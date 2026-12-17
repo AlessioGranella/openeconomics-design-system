@@ -1,7 +1,7 @@
 {
   "name": "oe-design-system",
   "private": true,
-  "version": "0.9.1",
+  "version": "0.10.0",
   "type": "module",
   "description": "OpenEconomics Design System — token, componenti e UI kit (libreria consultabile)",
   "license": "UNLICENSED",
@@ -27,13 +27,12 @@
     "./charts": "./src/charts/oe-charts.js"
   },
   "scripts": {
-    "predev": "npm run icons:zip && npm run maps:zip",
+    "predev": "npm run icons:zip",
     "dev": "vite",
-    "prebuild": "npm run icons:zip && npm run maps:zip",
+    "prebuild": "npm run icons:zip",
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "maps:zip": "cd public/kit/assets && rm -f mappe.zip && zip -qrX mappe.zip mappe -x 'mappe/.DS_Store'",
     "icons:zip": "cd public/kit/assets && rm -f icons.zip && zip -qrX icons.zip icons -x 'icons/index.html' 'icons/.DS_Store'"
   },
   "peerDependencies": {

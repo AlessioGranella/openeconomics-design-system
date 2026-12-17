@@ -7,7 +7,7 @@ export default function FormsInputs() {
       <h2>Form &amp; Input</h2>
       <p className="dx-lead">
         Campi a spigolo vivo, etichetta in mono, focus sull'accento del brand attivo
-        (Bluette o, sotto <code>.theme-civiqa</code>, blu Civiqa).
+        (Bluette).
       </p>
 
       <Demo

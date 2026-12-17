@@ -82,7 +82,6 @@ const comuni = [
   'Sezioni scure sempre in viola scuro, mai nero.',
   'Icone del brand, mai emoji. Nessun testo in corsivo.',
   'Grafici solo dal motore del design system, una sola tinta per grafico.',
-  'Variante Civiqa: stessa struttura, accento blu e logo Civiqa.',
 ]
 
 export default function UseCases() {
@@ -91,17 +90,16 @@ export default function UseCases() {
       <span className="oe-eyebrow">Inizio · Casi d'uso</span>
       <h2>Casi d'uso</h2>
       <p className="dx-lead">
-        Ogni asset web OpenEconomics o Civiqa è uno di questi sei tipi. Il tipo si decide per primo,
-        prima del brand: ognuno ha un obiettivo diverso e alcuni segni particolari che lo rendono
+        Ogni asset web OpenEconomics è uno di questi sei tipi. Il tipo si decide per primo:
+        ognuno ha un obiettivo diverso e alcuni segni particolari che lo rendono
         riconoscibile. Si può anche allineare al brand una pagina esistente, partendo dal suo codice
         sorgente.
       </p>
 
       <div className="dx-callout">
         <strong>Regola #0 — Che cosa devi fare?</strong> Chi lavora con il design system o con la
-        skill <code>oe-frontend-brand</code> chiede prima di tutto quale di questi casi serve. Poi il
-        brand (OpenEconomics o Civiqa), con una domanda a sé che non si salta mai, nemmeno se la
-        richiesta nomina OE: il brand non si deduce dal testo. Poi (per le analisi) caso studio o studio indipendente, poi i materiali. La mappa delle
+        skill <code>oe-frontend-brand</code> chiede prima di tutto quale di questi casi serve. Poi
+        (per le analisi) caso studio o studio indipendente, poi i materiali. La mappa delle
         sezioni si approva prima di scrivere codice.
       </div>
 

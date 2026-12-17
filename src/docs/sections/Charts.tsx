@@ -170,7 +170,7 @@ export default function Charts() {
 
       <Demo
         title="Come si usa"
-        description="Un riquadro .oe-fig per ogni grafico, con figure label e titolo; il grafico è un contenitore vuoto con data-oe-chart. I dati stanno in window.OE_DATA (un file data.js, così la pagina funziona anche aperta da file). Il motore legge i colori dai token --oe-chart-*: sotto .theme-civiqa i grafici diventano blu Civiqa da soli."
+        description="Un riquadro .oe-fig per ogni grafico, con figure label e titolo; il grafico è un contenitore vuoto con data-oe-chart. I dati stanno in window.OE_DATA (un file data.js, così la pagina funziona anche aperta da file). Il motore legge i colori dai token --oe-chart-*."
         code={`<link rel="stylesheet" href="ds-kit/colors_and_type.css">
 <link rel="stylesheet" href="ds-kit/components.css">
 

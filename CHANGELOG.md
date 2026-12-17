@@ -6,8 +6,28 @@ Tutte le modifiche rilevanti al design system. Formato basato su
 Installazione di una versione fissa (consigliata nei progetti):
 
 ```bash
-npm i github:AlessioGranella/openeconomics-design-system#v0.9.1
+npm i github:AlessioGranella/openeconomics-design-system#v0.10.0
 ```
+
+## [0.10.0] — 2026-12-17
+
+Civiqa esce da questo design system: ora ha il suo, autonomo
+([civiqa-design-system](https://alessiogranella.github.io/civiqa-design-system/), v1.0.0).
+Questo DS è solo OpenEconomics.
+
+### Removed (breaking per chi usava Civiqa)
+- Tema `.theme-civiqa` e token `--cv-*` (`colors_and_type.css`): i token sono dichiarati solo su `:root`.
+- Componenti Civiqa `.cv-chip`, `.cv-btn`, `.cv-nav`, `.cv-footer`, `.cv-icon` (`components.css`)
+  e il componente React `CiviqaWordmark`; asset `public/civiqa/`.
+- Sezione «Civiqa» della libreria e sezione **Immagini** con le 34 mappe a griglia stile Civiqa
+  (`public/kit/assets/mappe/`, script `maps:zip`): spostate nel DS Civiqa.
+- Domanda «OpenEconomics o Civiqa?» (REGOLA #1 in `CLAUDE.md`, `CASI-D-USO.md`, scheda Casi d'uso,
+  `GUIDA-USO-CLAUDE-CODE.md`, `README.md`).
+
+### Changed
+- `CLAUDE.md`: eccezione «documenti A4» → skill **oe-impaginazione-long-form** senza domande sul caso d'uso.
+- Motore grafici: con più di tre serie usa una rampa a una tinta (prima le serie oltre la terza
+  restavano senza colore).
 
 ## [0.9.1] — 2026-10-28
 

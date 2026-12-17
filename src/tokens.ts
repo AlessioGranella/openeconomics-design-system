@@ -91,7 +91,7 @@ export const chartSeries = [
 /* Token dei grafici (v0.6.0) — specchio di --oe-chart-* in colors_and_type.css.
    Una sola tinta per grafico: rampa ordinale a 3 passi (diretto → indiretto → indotto)
    o scala sequenziale a 7 passi; magenta solo per i costi, grigio solo per «Altro».
-   Il motore src/charts/oe-charts.js li legge dal CSS (così segue .theme-civiqa). */
+   Il motore src/charts/oe-charts.js li legge dal CSS. */
 export const chart = {
   ramp: [bluette[900], bluette[600], bluette[200]],
   seq: [bluette[50], bluette[100], bluette[200], bluette[400], bluette[600], bluette[700], bluette[900]],

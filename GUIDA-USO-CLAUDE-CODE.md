@@ -1,6 +1,6 @@
 # Guida: usare il Design System OpenEconomics in Claude Code
 
-Passaggi precisi per iniziare a usare il design system (OpenEconomics + Civiqa) nei tuoi progetti con Claude Code.
+Passaggi precisi per iniziare a usare il design system OpenEconomics nei tuoi progetti con Claude Code.
 
 ---
 
@@ -36,7 +36,7 @@ npm install      # installa le dipendenze (la prima volta, ~1 min)
 npm run dev
 ```
 
-Apri il link che compare (di solito **http://localhost:5173**). Vedrai colori, tipografia, griglia, componenti e la sezione **Civiqa**. Per fermarlo: `Ctrl + C` nel terminale.
+Apri il link che compare (di solito **http://localhost:5173**). Vedrai colori, tipografia, griglia e componenti. Per fermarlo: `Ctrl + C` nel terminale.
 
 > Puoi anche consultarlo online senza installare nulla: https://alessiogranella.github.io/openeconomics-design-system/
 
@@ -45,9 +45,9 @@ Apri il link che compare (di solito **http://localhost:5173**). Vedrai colori, t
 ## 3. Apri la cartella in Claude Code
 
 Apri la cartella `openeconomics-design-system` in Claude Code.
-Appena la apri, Claude Code legge automaticamente il file **`CLAUDE.md`** incluso nel repo: da quel momento conosce le regole di brand (i due brand OpenEconomics/Civiqa, lo spigolo vivo, i font, ecc.).
+Appena la apri, Claude Code legge automaticamente il file **`CLAUDE.md`** incluso nel repo: da quel momento conosce le regole di brand (accenti Bluette e Lime, lo spigolo vivo, i font, ecc.).
 
-✅ Verifica veloce: chiedi a Claude Code *"che design system è questo e quali brand supporta?"*. Se risponde citando OpenEconomics e Civiqa, è tutto a posto.
+✅ Verifica veloce: chiedi a Claude Code *"che design system è questo?"*. Se risponde citando OpenEconomics, è tutto a posto.
 
 ---
 
@@ -93,10 +93,7 @@ Quando inizi un progetto, dai a Claude Code un'istruzione tipo:
 
 > «Per questo progetto usa il design system OpenEconomics che trovi in `../openeconomics-design-system` (token, font, componenti). Rispetta le regole del suo `CLAUDE.md`.»
 
-Claude Code, seguendo le regole del design system, **ti chiederà sempre prima: vuoi il brand OpenEconomics o il brand Civiqa?**
-
-- **OpenEconomics** → accento viola/lime, nessuna classe extra.
-- **Civiqa** → stesso design, accento blu: basta aggiungere la classe **`theme-civiqa`** sull'elemento radice (di solito `<body class="theme-civiqa">`). Tutti i componenti diventano blu in automatico.
+Questo design system è **solo OpenEconomics** (accento viola/lime). Per un progetto **Civiqa** si usa il suo design system: https://alessiogranella.github.io/civiqa-design-system/
 
 ---
 
@@ -116,7 +113,7 @@ I tuoi progetti che lo collegano via percorso (Modo A) prenderanno gli aggiornam
 ## Promemoria regole di brand (le applica già Claude Code)
 
 - Spigolo vivo ovunque (niente angoli arrotondati).
-- Due accenti per brand: OE = Bluette + Lime; Civiqa = blu `#0000FF`.
+- Due accenti: Bluette + Lime.
 - Font: Hedvig serif (titoli), Atkinson Hyperlegible Next (testo), Atkinson Mono (dati/tag).
 - Fondo bianco vero, mai cream/beige.
 - Numeri in formato italiano (migliaia con `.`, decimali con `,`).

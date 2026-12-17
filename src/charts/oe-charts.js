@@ -22,7 +22,7 @@
    controlLabel: compare un controllo segmentato che cambia vista.
 
    COLORI — dai token --oe-chart-* (colors_and_type.css), letti sull'elemento
-   del grafico: sotto .theme-civiqa diventano blu Civiqa da soli. Una sola
+   del grafico. Una sola
    tinta per grafico; magenta solo per i costi, grigio solo per «Altro».
    NUMERI — locale it-IT, migliaia «.», decimali «,», useGrouping always. */
 (function () {
@@ -80,7 +80,7 @@
   function sum(a) { return a.reduce(function (x, y) { return x + (y || 0); }, 0); }
   function isOther(label) { return /^altr[oei]\b/i.test(String(label)); }
   /* palette per n serie: 1 → accento; 2 → scuro + chiaro; 3 → rampa ordinale */
-  function palette(n) { return n >= 3 ? RAMP3 : n === 2 ? [ACC, SOFT] : [ACC]; }
+  function palette(n) { return n > 3 ? ramp(n) : n === 3 ? RAMP3 : n === 2 ? [ACC, SOFT] : [ACC]; }  // >3 serie: rampa a una tinta (prima: serie oltre la terza senza colore)
   /* palette categoriale a una tinta, dal più scuro: per ciambelle e colonne con >3 voci */
   function ramp(n) {
     if (n <= 3) return RAMP3.slice(0, n);

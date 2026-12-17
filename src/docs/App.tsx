@@ -8,7 +8,6 @@ import DataViz from './sections/DataViz'
 import Icons from './sections/Icons'
 import Elevation from './sections/Elevation'
 import Brand from './sections/Brand'
-import Images from './sections/Images'
 import Components from './sections/Components'
 import FormsInputs from './sections/FormsInputs'
 import DataDisplay from './sections/DataDisplay'
@@ -28,7 +27,6 @@ import BlocksNotaMetodologica from './sections/BlocksNotaMetodologica'
 import BlocksCtaAnalisi from './sections/BlocksCtaAnalisi'
 import BlocksFooterAnalisi from './sections/BlocksFooterAnalisi'
 import BlocksCaseStudy from './sections/BlocksCaseStudy'
-import Civiqa from './sections/Civiqa'
 
 const nav = [
   { group: 'Inizio', items: [{ id: 'intro', label: 'Introduzione' }, { id: 'casi-uso', label: "Casi d'uso" }] },
@@ -48,7 +46,6 @@ const nav = [
     group: 'Brand',
     items: [
       { id: 'brand', label: 'Logo, slogan, clienti' },
-      { id: 'immagini', label: 'Immagini' },
     ],
   },
   {
@@ -79,7 +76,6 @@ const nav = [
       { id: 'blocks-case-study', label: 'Caso studio' },
     ],
   },
-  { group: 'Brand di prodotto', items: [{ id: 'civiqa', label: 'Civiqa' }] },
 ]
 
 export default function App() {
@@ -122,7 +118,6 @@ export default function App() {
           <Icons />
           <Elevation />
           <Brand />
-          <Images />
           <Components />
           <CardsNav />
           <FormsInputs />
@@ -141,7 +136,6 @@ export default function App() {
           <BlocksCtaAnalisi />
           <BlocksFooterAnalisi />
           <BlocksCaseStudy />
-          <Civiqa />
         </div>
       </main>
     </div>

@@ -39,10 +39,7 @@
 /* -----------------------------------------------------------------------
    Color tokens — straight from the Brand Manual
    ----------------------------------------------------------------------- */
-/* Dichiarato anche su .theme-civiqa: i token semantici (var() sulla rampa) vanno
-   risolti sull'elemento che porta il tema, anche quando il tema sta su <body>.
-   Il blocco .theme-civiqa più sotto, venendo dopo, rimappa la rampa. */
-:root, .theme-civiqa {
+:root {
   /* === Primary neutrals === */
   --oe-white: #FFFFFF;
   --oe-black: #000000;
@@ -96,17 +93,6 @@
   --oe-green-700: #00542D;    --oe-green-800: #003F22;    --oe-green-900: #002D18;
   --oe-cyan-400: #83FFFF;     --oe-cyan-500: #61FFFF;     --oe-cyan-600: #00FFFF;
   --oe-cyan-700: #005B5B;     --oe-cyan-800: #004646;     --oe-cyan-900: #003535;
-
-  /* =======================================================================
-     CIVIQA — brand di prodotto (namespace --cv-*).
-     Accento primario: scala Blu elettrico (--cv-blu-600 #0000FF).
-     Convive con il brand OpenEconomics; non sovrascrive i --oe-*.
-     ======================================================================= */
-  --cv-blu-900: #000035;  --cv-blu-800: #000068;  --cv-blu-700: #0000A1;
-  --cv-blu-600: #0000FF;  --cv-blu-500: #3A3AFF;  --cv-blu-400: #6161FF;
-  --cv-blu-300: #9696FF;  --cv-blu-200: #B6B6FF;  --cv-blu-100: #D5D5FF;
-  --cv-blu-050: #F1F1FF;
-  --cv-accent: var(--cv-blu-600);   /* primario Civiqa */
 
   /* === Semantic tokens === */
   --oe-bg:          var(--oe-white);
@@ -222,57 +208,13 @@
   --oe-dur-slow:    420ms; /* @kind other */
 }
 
-/* =========================================================================
-   TEMA CIVIQA — stesso design system, accento in blu elettrico Civiqa.
-   Civiqa = OpenEconomics con l'accento rimappato: font, spaziatura, griglia
-   e TUTTI i componenti restano identici, ma l'accento (Bluette + Lime)
-   diventa blu Civiqa. Si applica mettendo class="theme-civiqa" su qualsiasi
-   contenitore (di norma <body> o la root del progetto); ogni componente che
-   usa i token accento eredita il blu in automatico, senza modifiche.
-   ----------------------------------------------------------------------- */
-.theme-civiqa {
-  /* Rampa Bluette → Blu Civiqa (l'accento primario diventa blu elettrico).
-     I token semantici (--oe-accent, --oe-link, --oe-bg-dark…) derivano da
-     questi via var(), quindi si rimappano da soli. */
-  --oe-bluette-900: var(--cv-blu-900);
-  --oe-bluette-800: var(--cv-blu-800);
-  --oe-bluette-700: var(--cv-blu-600);   /* accento primario */
-  --oe-bluette-600: var(--cv-blu-600);
-  --oe-bluette-500: var(--cv-blu-500);
-  --oe-bluette-400: var(--cv-blu-400);
-  --oe-bluette-300: var(--cv-blu-300);
-  --oe-bluette-200: var(--cv-blu-200);
-  --oe-bluette-100: var(--cv-blu-100);
-  --oe-bluette-050: var(--cv-blu-050);
-
-  /* Token semantici "pop"/accento — Civiqa non usa il Lime.
-     I componenti usano questi token, quindi NON servono override per-componente:
-     - pop = riempimento (blu); pop-on = testo sul pop (bianco, per contrasto);
-     - on-dark-accent = accento come testo su fondo scuro → blu CHIARO, perché
-       il blu pieno sparirebbe sul blu scuro. */
-  --oe-pop:           var(--cv-blu-600);
-  --oe-pop-strong:    var(--cv-blu-700);
-  --oe-pop-on:        var(--oe-white);
-  --oe-pop-rule:      var(--oe-white);   /* su pop blu il bluette sparirebbe */
-  --oe-on-dark-accent: var(--cv-blu-200);
-  /* lime diretto (usi esterni) → blu, per sicurezza */
-  --oe-lime-400: var(--cv-blu-600);
-  --oe-lime-500: var(--cv-blu-700);
-  --oe-lime-600: var(--cv-blu-700);
-
-  /* unico hex non derivato dalla rampa */
-  --oe-bg-mid: var(--cv-blu-500);
-}
-
 /* -----------------------------------------------------------------------
    Token dei GRAFICI (v0.6.0) — li legge il motore src/charts/oe-charts.js.
-   Derivano dalla rampa Bluette, quindi sotto .theme-civiqa diventano blu
-   Civiqa da soli. Dichiarati su :root E su .theme-civiqa perché il var()
-   va risolto sull'elemento che porta il tema, ovunque si trovi.
+   Derivano dalla rampa Bluette.
    Regola: una sola tinta per grafico (rampa ordinale o sequenziale);
    il magenta solo per una voce di costo, il grigio solo per «Altro».
    ----------------------------------------------------------------------- */
-:root, .theme-civiqa {
+:root {
   /* rampa ordinale a 3 passi: diretto → indiretto → indotto, 1ª → 3ª serie */
   --oe-chart-1: var(--oe-bluette-900);
   --oe-chart-2: var(--oe-bluette-600);
@@ -536,7 +478,7 @@ p, .oe-body {
 
 /* 2. Figure pre-title / numbering for charts, maps and tables
       e.g. GRAFICO 1 · TABELLA 1 · MAPPA 1 — mono Medium 500, 12px, uppercase,
-      SEMPRE sull'accento (bluette; blu Civiqa sotto .theme-civiqa). */
+      SEMPRE sull'accento (bluette). */
 .oe-figure-label {
   font-family: var(--oe-font-mono);
   font-weight: 500;

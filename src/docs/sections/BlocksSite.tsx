@@ -9,8 +9,7 @@ export default function BlocksSite() {
       <span className="oe-eyebrow">UI Blocks · Sito</span>
       <h2>Blocchi — Sito &amp; landing</h2>
       <p className="dx-lead">
-        Sezioni intere pronte all'uso, composte dai componenti del sistema. Copia il markup;
-        sotto <code>.theme-civiqa</code> l'accento diventa blu.
+        Sezioni intere pronte all'uso, composte dai componenti del sistema. Copia il markup.
       </p>
 
       <h3>Hero</h3>
